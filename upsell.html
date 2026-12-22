@@ -16,13 +16,6 @@
      Enquanto estiver vazio, nada é rastreado.
      ============================================================ -->
 
-<!-- ============================================================
-     ESPAÇO PARA O BOTÃO DE COMPRA DA HOTMART
-     Quando tiver o link do checkout, me peça que eu coloco
-     o widget de funil (igual ao da página de referência,
-     que aparece sozinho depois de alguns minutos de vídeo).
-     ============================================================ -->
-
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -100,7 +93,24 @@
     border: none;
   }
 
+  /* O widget começa invisível e aparece depois do tempo
+     configurado lá embaixo, no final do arquivo. */
+  #hotmart-sales-funnel {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+    max-width: 720px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+  }
+
+  #hotmart-sales-funnel.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
   @media (max-width: 480px) {
+    #hotmart-sales-funnel { padding: 0 16px; }
     .alert-bar { font-size: 13px; padding: 12px 16px; }
     .hero { padding: 24px 16px 16px; }
     .video-wrap { padding: 0 16px 32px; }
@@ -133,6 +143,34 @@
       fetchpriority="high"></iframe>
   </div>
 </div>
+
+<!-- ============================================================
+     BOTÃO DE COMPRA DA HOTMART
+
+     PARA MUDAR QUANDO O BOTÃO APARECE:
+     troque o número na última linha do script abaixo.
+     O valor é em MILISSEGUNDOS (1 minuto = 60000).
+
+       2 minutos  = 120000
+       2min33s    = 153000   <- valor atual
+       3 minutos  = 180000
+       5 minutos  = 300000
+       6min40s    = 400000
+      10 minutos  = 600000
+
+     ATENÇÃO: a contagem começa quando a página abre,
+     não quando a pessoa dá play no vídeo.
+     ============================================================ -->
+<div id="hotmart-sales-funnel"></div>
+
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+<script>
+  checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel');
+
+  setTimeout(function () {
+    document.getElementById('hotmart-sales-funnel').classList.add('show');
+  }, 153000);
+</script>
 
 </body>
 </html>
