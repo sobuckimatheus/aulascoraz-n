@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Accede a tu primera clase mientras creamos tu acceso al programa completo">
+<meta name="robots" content="noindex,nofollow">
+<title>¡Espera! Tu Acceso Está Siendo Creado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     ESPAÇO PARA O PIXEL DA META (Facebook)
+     Quando tiver o ID do seu pixel, cole o código aqui.
+     Enquanto estiver vazio, nada é rastreado.
+     ============================================================ -->
+
+<!-- ============================================================
+     ESPAÇO PARA O BOTÃO DE COMPRA DA HOTMART
+     Quando tiver o link do checkout, me peça que eu coloco
+     o widget de funil (igual ao da página de referência,
+     que aparece sozinho depois de alguns minutos de vídeo).
+     ============================================================ -->
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #fff;
+    color: #0d0d0d;
+    overflow-x: hidden;
+  }
+
+  .alert-bar {
+    background: #e82020;
+    color: #fff;
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 36px 20px 20px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 900;
+    color: #0d0d0d;
+    line-height: 1.2;
+  }
+
+  .hero h1 span {
+    color: #f5c400;
+    display: block;
+  }
+
+  .arrow {
+    font-size: 40px;
+    margin: 12px 0 20px;
+    display: block;
+    animation: bounce 1s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  .video-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+  }
+
+  .video-frame {
+    position: relative;
+    padding-top: 56.25%;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .video-frame iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  @media (max-width: 480px) {
+    .alert-bar { font-size: 13px; padding: 12px 16px; }
+    .hero { padding: 24px 16px 16px; }
+    .video-wrap { padding: 0 16px 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="alert-bar" role="alert" aria-live="polite">
+  ⚠️ NO SALGAS DE ESTA PÁGINA — ESTAMOS CREANDO TU ACCESO.<br>
+  CERRARLA AHORA PODRÍA GENERAR ERRORES EN TU PEDIDO.
+</div>
+
+<div class="hero">
+  <h1>¡Mira abajo tu<span>PRIMERA CLASE!</span></h1>
+  <span class="arrow" aria-hidden="true">👇</span>
+</div>
+
+<div class="video-wrap">
+  <div class="video-frame">
+    <iframe
+      src="https://player-vz-febd860e-c2f.tv.pandavideo.com.br/embed/?v=581670eb-36bf-478b-a0c0-0eaae615a3b2"
+      title="Video de presentación del programa"
+      allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture"
+      allowfullscreen
+      fetchpriority="high"></iframe>
+  </div>
+</div>
+
+</body>
+</html>

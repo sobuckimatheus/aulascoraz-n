@@ -1,0 +1,8 @@
+# Vídeos ficam hospedados no Panda Video, não no repositório.
+# O GitHub rejeita arquivos acima de 100 MB e este repositório é público.
+*.mp4
+*.mov
+*.avi
+
+# Lixo do macOS
+.DS_Store
