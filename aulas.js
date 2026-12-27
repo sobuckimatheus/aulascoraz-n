@@ -106,7 +106,7 @@ const DIAS = [
       {
         titulo: "Cierre",
         descricao: "Lo que te llevas de estos tres días y cómo seguir desde aquí.",
-        panda: "",
+        panda: "400a75fc-ccec-4749-86c8-b82083d50b13",
       },
     ],
   },
