@@ -101,7 +101,7 @@ const DIAS = [
       {
         titulo: "Oración guiada",
         descricao: "Un momento de entrega. Busca un lugar tranquilo antes de empezar.",
-        panda: "",
+        panda: "32a1c851-c7e7-4117-a456-67486a2d46f4",
       },
       {
         titulo: "Cierre",
