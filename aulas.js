@@ -95,8 +95,10 @@ const DIAS = [
       },
       {
         titulo: "Actividad de rupturas",
-        descricao: "Una práctica para cortar lo que todavía te sostiene al pasado.",
-        panda: "",
+        descricao: "Una lectura y un ejercicio para hacer con papel y lápiz. No hay video en esta clase.",
+        // Esta clase no tiene video: tiene contenido escrito.
+        // El texto está en el archivo contenidos.js
+        contenido: "rupturas",
       },
       {
         titulo: "Oración guiada",

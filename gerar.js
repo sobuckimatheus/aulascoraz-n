@@ -20,6 +20,12 @@ const BIBLIOTECA = eval(
 );
 const DIAS = eval(cfg.replace(/^[\s\S]*?const DIAS/, "const DIAS") + "; DIAS");
 
+// Conteúdo escrito das aulas sem vídeo.
+const CONTENIDOS = eval(
+  fs.readFileSync(path.join(DIR, "contenidos.js"), "utf8")
+    .replace(/^[\s\S]*?const CONTENIDOS/, "const CONTENIDOS") + "; CONTENIDOS"
+);
+
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -116,9 +122,18 @@ DIAS.forEach(dia => {
     const prev = dia.aulas[i - 1];
     const next = dia.aulas[i + 1];
 
-    const player = a.panda
-      ? `<iframe src="https://player-${esc(BIBLIOTECA)}.tv.pandavideo.com.br/embed/?v=${esc(a.panda)}" title="${esc(a.titulo)}" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen fetchpriority="high"></iframe>`
-      : `<div class="pendiente">El video de esta clase estará disponible en breve.<br>Vuelve a esta página más tarde.</div>`;
+    // La clase trae un video del Panda, o contenido escrito.
+    let cuerpo;
+    if (a.contenido) {
+      const texto = CONTENIDOS[a.contenido];
+      if (!texto) throw new Error(`No existe el contenido "${a.contenido}" en contenidos.js`);
+      cuerpo = `<article class="lectura">${texto.trim()}</article>`;
+    } else {
+      const player = a.panda
+        ? `<iframe src="https://player-${esc(BIBLIOTECA)}.tv.pandavideo.com.br/embed/?v=${esc(a.panda)}" title="${esc(a.titulo)}" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen fetchpriority="high"></iframe>`
+        : `<div class="pendiente">El video de esta clase estará disponible en breve.<br>Vuelve a esta página más tarde.</div>`;
+      cuerpo = `<div class="marco">${player}</div>`;
+    }
 
     let html = HEAD(`${a.titulo} · Corazón Curado`) + `
 <a class="volver" href="${slugDia(dia)}.html">← ${esc(dia.titulo)}</a>
@@ -127,7 +142,7 @@ DIAS.forEach(dia => {
   <h1>${esc(a.titulo)}</h1>
   <p>${esc(a.descricao)}</p>
 </header>
-<div class="marco">${player}</div>
+${cuerpo}
 <nav class="navegacion">`;
 
     if (prev) {
@@ -179,7 +194,9 @@ if (dia1) {
 const total = DIAS.reduce((n, d) => n + d.aulas.length, 0);
 console.log(`Listo: ${DIAS.length} días, ${total} clases.`);
 DIAS.forEach(d => {
-  const faltan = d.aulas.filter(a => !a.panda).length;
+  const lecturas = d.aulas.filter(a => a.contenido).length;
+  const faltan = d.aulas.filter(a => !a.panda && !a.contenido).length;
   console.log(`  ${d.titulo}: ${d.aulas.length} clases` +
-    (faltan ? ` — faltan ${faltan} video(s)` : " — todos los videos puestos"));
+    (lecturas ? ` (${lecturas} de lectura)` : "") +
+    (faltan ? ` — faltan ${faltan} video(s)` : " — todo puesto"));
 });
