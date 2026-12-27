@@ -1,6 +1,13 @@
 /* ============================================================
    EDITE SOMENTE ESTE ARQUIVO.
 
+   Depois de editar, rode no terminal, dentro desta pasta:
+
+       node gerar.js
+
+   Isso recria todas as páginas HTML com o que estiver aqui.
+
+   ------------------------------------------------------------
    Para cada aula, cole em "panda" o ID do vídeo no Panda Video.
 
    Como achar o ID: no código de incorporação que o Panda te dá,
@@ -10,42 +17,68 @@
                                   \_______ este trecho _______/
 
    Enquanto o campo estiver vazio (""), a página mostra
-   um aviso de "vídeo em breve" no lugar do player.
+   um aviso de "video en breve" no lugar do player.
    ============================================================ */
 
 // A biblioteca é a mesma para todos os seus vídeos.
 // Se algum dia mudar, está no embed: player-vz-XXXXXXX.tv.pandavideo.com.br
 const PANDA_BIBLIOTECA = "vz-febd860e-c2f";
 
-const MODULO = {
-  numero: 1,
-  titulo: "Día 1",
-  subtitulo: "El primer encuentro con tu herida",
-};
+const DIAS = [
 
-const AULAS = [
   {
-    slug: "aula-1",
-    titulo: "¿Por qué mi corazón aún sangra?",
-    descricao: "Entender de dónde viene el dolor que todavía no se ha ido.",
-    panda: "c865ee9a-8071-4ba3-87c1-9c859fc842a2",
+    numero: 1,
+    titulo: "Día 1",
+    subtitulo: "El primer encuentro con tu herida",
+    entrada: "Cuatro encuentros para recorrer hoy, en orden y sin apuro. " +
+             "Puedes volver a cualquiera de ellos cuando lo necesites.",
+    aulas: [
+      {
+        titulo: "¿Por qué mi corazón aún sangra?",
+        descricao: "Entender de dónde viene el dolor que todavía no se ha ido.",
+        panda: "c865ee9a-8071-4ba3-87c1-9c859fc842a2",
+      },
+      {
+        titulo: "Ejercicio día 1",
+        descricao: "Una práctica guiada para hacer hoy, con calma y sin prisa.",
+        panda: "88771523-c910-4b28-aba1-aa277f7fde8d",
+      },
+      {
+        titulo: "Oración guiada",
+        descricao: "Un momento de entrega. Busca un lugar tranquilo antes de empezar.",
+        panda: "871c686d-f227-473a-985d-0bc24c14b1be",
+      },
+      {
+        titulo: "Cierre día 1",
+        descricao: "Lo que te llevas de hoy y cómo preparar el día siguiente.",
+        panda: "71dcec1d-ec1d-443d-b088-8c88bbe131e8",
+      },
+    ],
   },
+
   {
-    slug: "aula-2",
-    titulo: "Ejercicio día 1",
-    descricao: "Una práctica guiada para hacer hoy, con calma y sin prisa.",
-    panda: "88771523-c910-4b28-aba1-aa277f7fde8d",
+    numero: 2,
+    titulo: "Día 2",
+    subtitulo: "El ciclo necesita ser roto",
+    entrada: "Hoy miramos lo que se repite. Tres encuentros para recorrer " +
+             "con calma, en el orden en que están.",
+    aulas: [
+      {
+        titulo: "Ábrete a lo nuevo",
+        descricao: "Dejar espacio para lo que todavía no ha llegado.",
+        panda: "8e663dc1-d6a7-4331-aafa-1e9dc0ff720e",
+      },
+      {
+        titulo: "Limpieza emocional de arrepentimientos",
+        descricao: "Soltar el peso de lo que hiciste y de lo que no pudiste hacer.",
+        panda: "1b958d3a-5dd0-4136-8e75-14ddbbd27e14",
+      },
+      {
+        titulo: "Oración guiada",
+        descricao: "Un momento de entrega. Busca un lugar tranquilo antes de empezar.",
+        panda: "",
+      },
+    ],
   },
-  {
-    slug: "aula-3",
-    titulo: "Oración guiada",
-    descricao: "Un momento de entrega. Busca un lugar tranquilo antes de empezar.",
-    panda: "871c686d-f227-473a-985d-0bc24c14b1be",
-  },
-  {
-    slug: "aula-4",
-    titulo: "Cierre día 1",
-    descricao: "Lo que te llevas de hoy y cómo preparar el día siguiente.",
-    panda: "71dcec1d-ec1d-443d-b088-8c88bbe131e8",
-  },
+
 ];
