@@ -81,4 +81,34 @@ const DIAS = [
     ],
   },
 
+  {
+    numero: 3,
+    titulo: "Día 3",
+    subtitulo: "Un corazón listo para amar de nuevo",
+    entrada: "El último día del camino. Cuatro encuentros para cerrar " +
+             "lo que quedó atrás y abrir lo que viene.",
+    aulas: [
+      {
+        titulo: "Preparando el corazón para vivir el amor que Dios soñó",
+        descricao: "Mirar hacia adelante con el corazón más liviano.",
+        panda: "",
+      },
+      {
+        titulo: "Actividad de rupturas",
+        descricao: "Una práctica para cortar lo que todavía te sostiene al pasado.",
+        panda: "",
+      },
+      {
+        titulo: "Oración guiada",
+        descricao: "Un momento de entrega. Busca un lugar tranquilo antes de empezar.",
+        panda: "",
+      },
+      {
+        titulo: "Cierre",
+        descricao: "Lo que te llevas de estos tres días y cómo seguir desde aquí.",
+        panda: "",
+      },
+    ],
+  },
+
 ];
