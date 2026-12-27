@@ -91,7 +91,7 @@ const DIAS = [
       {
         titulo: "Preparando el corazón para vivir el amor que Dios soñó",
         descricao: "Mirar hacia adelante con el corazón más liviano.",
-        panda: "",
+        panda: "ca791a9e-ddd2-4527-ac3f-15644a6acc79",
       },
       {
         titulo: "Actividad de rupturas",
